@@ -15,14 +15,7 @@ namespace OOP_Praktikum
             Laius = laius;
         }
 
-        public double ArvutaPindala()
-        {
-            return Pikkus * Laius;
-        }
-
-        public double ArvutaÜmbermõõt()
-        {
-            return 2 * (Pikkus + Laius);
-        }
+        public double ArvutaPindala() => Pikkus * Laius;
+        public double ArvutaÜmbermõõt() => 2 * (Pikkus + Laius);
     }
 }

@@ -13,14 +13,8 @@ namespace OOP_Praktikum
             Raadius = raadius;
         }
 
-        public double ArvutaPindala()
-        {
-            return Math.PI * Raadius * Raadius;
-        }
-
-        public double ArvutaÜmbermõõt()
-        {
-            return 2 * Math.PI * Raadius;
-        }
+        // Math.PI annab meile täpse Pii väärtuse
+        public double ArvutaPindala() => Math.PI * Raadius * Raadius;
+        public double ArvutaÜmbermõõt() => 2 * Math.PI * Raadius;
     }
 }

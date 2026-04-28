@@ -1,80 +1,126 @@
-﻿using System;
+﻿using OOP_Praktikum;
+using System;
 using System.Collections.Generic;
-using System.Text;
+using System.Linq;
 
-namespace OOP_Praktikum
+class Program
 {
-    public class Program
+    static void Main()
     {
-        public static void Main(string[] args)
+        List<IKujund> kujundid = new List<IKujund>();
+
+        while (true)
         {
-            List<IKujund> kujundid = new List<IKujund>();
+            Console.WriteLine("\n=== GEOOMEETRILISED KUJUNDID ===");
+            Console.WriteLine("1 - Ruut");
+            Console.WriteLine("2 - Ring");
+            Console.WriteLine("3 - Kolmnurk (kolme küljega)");
+            Console.WriteLine("4 - Ristkülik");
+            Console.WriteLine("5 - Täisnurkne kolmnurk (kaatetid)");
+            Console.WriteLine("0 - Välju ja näita statistikat");
+            Console.Write("Vali: ");
+            string valik = Console.ReadLine();
+            if (valik == "0") break;
 
-            while (true)
+            switch (valik)
             {
-                Console.WriteLine("\nVali kujund: 1=Ruut, 2=Ring, 3=Kolmnurk, 4=Ristkülik, 0=Välju");
-                string valik = Console.ReadLine();
+                case "1":
+                    Console.Write("Külje pikkus: ");
+                    if (double.TryParse(Console.ReadLine(), out double k) && k > 0)
+                        try { kujundid.Add(new Ruut(k)); Console.WriteLine("Lisatud"); }
+                        catch (Exception e) { Console.WriteLine($"{e.Message}"); }
+                    else Console.WriteLine("Vigane sisend!");
+                    break;
 
-                if (valik == "0") break;
+                case "2":
+                    Console.Write("Raadius: ");
+                    if (double.TryParse(Console.ReadLine(), out double r) && r > 0)
+                        try { kujundid.Add(new Ring(r)); Console.WriteLine("Lisatud"); }
+                        catch (Exception e) { Console.WriteLine($"{e.Message}"); }
+                    else Console.WriteLine("Vigane sisend!");
+                    break;
 
-                switch (valik)
-                {
-                    case "1":
-                        Console.Write("Sisesta ruudu küljepikkus: ");
-                        if (double.TryParse(Console.ReadLine(), out double külg))
-                            kujundid.Add(new Ruut(külg));
-                        else
-                            Console.WriteLine("⚠️ Vigane sisend! Palun sisesta number.");
-                        break;
+                case "3": // Kolmnurk
+                    Console.Write("Külg A: ");
+                    bool aOk = double.TryParse(Console.ReadLine(), out double a);
+                    Console.Write("Külg B: ");
+                    bool bOk = double.TryParse(Console.ReadLine(), out double b);
+                    Console.Write("Külg C: ");
+                    bool cOk = double.TryParse(Console.ReadLine(), out double c);
+                    if (aOk && bOk && cOk)
+                    {
+                        var kolm = new Kolmnurk(a, b, c);
+                        if (kolm.Tüüp != KolmnurgaTüüp.Vigane)
+                        {
+                            kujundid.Add(kolm);
+                            Console.WriteLine("Kolmnurk lisatud");
+                        }
+                        else Console.WriteLine("Selliste külgedega kolmnurk ei saa eksisteerida!");
+                    }
+                    else Console.WriteLine("Vigased andmed!");
+                    break;
 
-                    case "2":
-                        Console.Write("Sisesta ringi raadius: ");
-                        if (double.TryParse(Console.ReadLine(), out double raadius))
-                            kujundid.Add(new Ring(raadius));
-                        else
-                            Console.WriteLine("⚠️ Vigane sisend! Palun sisesta number.");
-                        break;
+                case "4": // Ristkülik
+                    Console.Write("Pikkus: ");
+                    bool pOk = double.TryParse(Console.ReadLine(), out double p);
+                    Console.Write("Laius: ");
+                    bool lOk = double.TryParse(Console.ReadLine(), out double l);
+                    if (pOk && lOk && p > 0 && l > 0)
+                        try { kujundid.Add(new Ristkülik(p, l)); Console.WriteLine("Lisatud"); }
+                        catch (Exception e) { Console.WriteLine($"⚠{e.Message}"); }
+                    else Console.WriteLine("Vigane sisend!");
+                    break;
 
-                    case "3":
-                        Console.Write("Sisesta kolmnurga külg A: ");
-                        bool aOk = double.TryParse(Console.ReadLine(), out double a);
-                        Console.Write("Sisesta kolmnurga külg B: ");
-                        bool bOk = double.TryParse(Console.ReadLine(), out double b);
-                        Console.Write("Sisesta kolmnurga külg C: ");
-                        bool cOk = double.TryParse(Console.ReadLine(), out double c);
+                case "5": // Täisnurkne kolmnurk
+                    Console.Write("Kaatet a: ");
+                    bool kaOk = double.TryParse(Console.ReadLine(), out double ka);
+                    Console.Write("Kaatet b: ");
+                    bool kbOk = double.TryParse(Console.ReadLine(), out double kb);
+                    if (kaOk && kbOk && ka > 0 && kb > 0)
+                        try { kujundid.Add(new TäisnurkneKolmnurk(ka, kb)); Console.WriteLine("Lisatud"); }
+                        catch (Exception e) { Console.WriteLine($"⚠️ {e.Message}"); }
+                    else Console.WriteLine("Vigane sisend!");
+                    break;
 
-                        if (aOk && bOk && cOk)
-                            kujundid.Add(new Kolmnurk(a, b, c));
-                        else
-                            Console.WriteLine("⚠️ Vigane sisend! Kõik küljed peavad olema numbrid.");
-                        break;
-
-                    case "4":
-                        Console.Write("Sisesta ristküliku pikkus: ");
-                        bool pikkusOk = double.TryParse(Console.ReadLine(), out double pikkus);
-                        Console.Write("Sisesta ristküliku laius: ");
-                        bool laiusOk = double.TryParse(Console.ReadLine(), out double laius);
-
-                        if (pikkusOk && laiusOk)
-                            kujundid.Add(new Ristkülik(pikkus, laius));
-                        else
-                            Console.WriteLine("⚠️ Vigane sisend! Pikkus ja laius peavad olema numbrid.");
-                        break;
-
-                    default:
-                        Console.WriteLine("Tundmatu valik.");
-                        break;
-                }
+                default:
+                    Console.WriteLine("Tundmatu valik.");
+                    break;
             }
-
-            Console.WriteLine("\n--- Kujundite tulemused ---");
-            foreach (var kujund in kujundid)
-            {
-                Console.WriteLine($"Tüüp: {kujund.GetType().Name} | Pindala: {kujund.ArvutaPindala():F2} | Ümbermõõt: {kujund.ArvutaÜmbermõõt():F2}");
-            }
-
-            Console.WriteLine("\nProgrammi lõpp. Vajuta suvalist klahvi...");
-            Console.ReadKey();
         }
+
+        Console.WriteLine("\n--- KÕIK KUJUNDID ---");
+        double kogupindala = 0;
+        IKujund suurimKujund = null;
+        double maxPindala = -1;
+
+        foreach (var k in kujundid)
+        {
+            double pind = k.ArvutaPindala();
+            double ymber = k.ArvutaÜmbermõõt();
+            kogupindala += pind;
+
+            if (pind > maxPindala)
+            {
+                maxPindala = pind;
+                suurimKujund = k;
+            }
+
+            string rida = $"Tüüp: {k.GetType().Name,-18} | Pindala: {pind,8:F2} | Ümbermõõt: {ymber,8:F2}";
+            if (k is Kolmnurk kolm)
+                rida += $" | Liik: {kolm.Tüüp}";
+            else if (k is TäisnurkneKolmnurk)
+                rida += " | Täisnurkne kolmnurk (kaatetitega)";
+
+            Console.WriteLine(rida);
+        }
+
+        if (kujundid.Count == 0)
+        {
+            Console.WriteLine("Ühtegi kujundit pole sisestatud.");
+            return;
+        }
+
+        Console.WriteLine($"\nKogupindala: {kogupindala:F2}");
+        Console.WriteLine($"Suurim kujund: {suurimKujund.GetType().Name} (pindala {maxPindala:F2})");
     }
 }

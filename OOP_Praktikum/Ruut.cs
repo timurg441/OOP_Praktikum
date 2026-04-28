@@ -13,14 +13,7 @@ namespace OOP_Praktikum
             Külg = külg;
         }
 
-        public double ArvutaPindala()
-        {
-            return Külg * Külg;
-        }
-
-        public double ArvutaÜmbermõõt()
-        {
-            return 4 * Külg;
-        }
+        public double ArvutaPindala() => Külg * Külg;
+        public double ArvutaÜmbermõõt() => 4 * Külg;
     }
 }

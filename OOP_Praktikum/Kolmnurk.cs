@@ -21,8 +21,7 @@ namespace OOP_Praktikum
 
         public Kolmnurk(double a, double b, double c)
         {
-            // Valideerimine: kolmnurga ebavõrdsus
-            if (a + b > c && a + c > b && b + c > a)
+            if (a > 0 && b > 0 && c > 0 && a + b > c && a + c > b && b + c > a)
             {
                 A = a;
                 B = b;
@@ -31,9 +30,7 @@ namespace OOP_Praktikum
             }
             else
             {
-                Console.WriteLine("⚠️ Viga: Selliste külgedega kolmnurka ei saa matemaatiliselt eksisteerida!");
                 Tüüp = KolmnurgaTüüp.Vigane;
-                // A, B, C jäävad 0 (vaikimisi)
             }
         }
 
@@ -47,15 +44,11 @@ namespace OOP_Praktikum
                 Tüüp = KolmnurgaTüüp.Erikülgne;
         }
 
-        public double ArvutaÜmbermõõt()
-        {
-            return A + B + C;
-        }
+        public double ArvutaÜmbermõõt() => A + B + C;
 
         public double ArvutaPindala()
         {
             if (Tüüp == KolmnurgaTüüp.Vigane) return 0;
-
             double s = ArvutaÜmbermõõt() / 2;
             return Math.Sqrt(s * (s - A) * (s - B) * (s - C));
         }
